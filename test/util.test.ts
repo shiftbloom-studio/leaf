@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { cleanContent, expirySeconds, ID_ALPHABET, ID_LENGTH, ID_RE, isNamedToken, lineCount, randomString, robotsTxt, sanitizeTitle, tokenUsable, trimTrailingSlashes } from "../src/util";
 

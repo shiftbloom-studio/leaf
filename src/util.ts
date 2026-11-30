@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** Pure helpers (no bindings), unit-tested in test/util.test.ts. */
 
 /** No 0/O, 1/l/I: ids get read aloud and typed from screenshots. */

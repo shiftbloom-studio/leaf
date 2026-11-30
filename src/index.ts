@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * leaf: a pastebin on one Cloudflare Worker.
  * D1 holds paste metadata and named tokens, R2 holds the text, and an hourly cron deletes what has expired.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * Server-side syntax highlighting with highlight.js. Pastes arrive in the browser already coloured,
  * so the page needs no highlighter script and works without JavaScript.

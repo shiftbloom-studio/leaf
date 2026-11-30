@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * Browser build of leaf's language detection and highlighting (served as /assets/detect.js and loaded
  * on the first keystroke). It runs the same code as the server, so the editor shows what the paste will look like.

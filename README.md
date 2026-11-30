@@ -2,7 +2,7 @@
 
 Share code by link. Syntax highlighting, burn after reading, and no account needed.
 
-**Live:** [leaf.shiftbloom.studio](https://leaf.shiftbloom.studio) · **License:** AGPL-3.0-or-later
+**Live:** [leaf.shiftbloom.studio](https://leaf.shiftbloom.studio) · **License:** MIT
 
 leaf is a pastebin on one Cloudflare Worker. Paste code or a log, pick how long it should live, and you get a link with 12 random characters. The page shows the text with syntax highlighting and line numbers; the raw text and a download are one click away.
 
@@ -170,7 +170,7 @@ Please don't report vulnerabilities in public issues. Use GitHub's private vulne
 
 ## License
 
-leaf is free software under the GNU Affero General Public License, version 3 or later. If you run a changed version for other people, offer them its source; set `SOURCE_URL` and the footer links to it.
+leaf is free software under the MIT License. If you run a changed version for other people, offer them its source; set `SOURCE_URL` and the footer links to it.
 
 ---
 

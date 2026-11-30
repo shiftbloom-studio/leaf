@@ -19,7 +19,7 @@
   "vars": {
     "MAX_ANON_KB": "256",
     "MAX_TOKEN_KB": "2048"
-    // Optional: who runs this instance (footer) and where your source is (AGPL section 13).
+    // Optional: who runs this instance (footer) and where your source is (the footer source link).
     // "OPERATOR_NAME": "Jane Doe", "OPERATOR_URL": "https://example.com", "OPERATOR_PLACE": "Berlin",
     // "SOURCE_URL": "https://github.com/you/leaf",
     // Optional: shows "Report this paste" on every paste.
