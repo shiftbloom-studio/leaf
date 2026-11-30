@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * Who runs this instance and where its source lives. Everything here comes from Worker vars,
  * so a self-hosted copy never shows someone else's name.
  *
- * - SOURCE_URL: the code users are offered under AGPL section 13. Point it at your fork.
+ * - SOURCE_URL: the code users are offered under the footer source link. Point it at your fork.
  * - OPERATOR_NAME, OPERATOR_URL, OPERATOR_PLACE: shown in the footer.
  * - BRAND=shiftbloom: the upstream preset (shiftbloom studio wordmark), used by leaf.shiftbloom.studio.
  */

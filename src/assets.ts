@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** Self-hosted assets: visitors only talk to leaf's own origin (no third-party font or CDN requests). */
 import { faviconSvg } from "./bloom";
 import { APP_JS } from "./client";

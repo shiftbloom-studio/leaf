@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * The one script leaf's pages load (served as /assets/app.js, so the CSP needs no inline scripts).
  * Everything works without it except Turnstile; it adds copying, line links, local times,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { bloomSvg } from "./bloom";
 import { brandFrom, type Brand } from "./brand";
 import { LANGUAGES } from "./highlight";
@@ -99,7 +99,7 @@ function landingMeta(title: string, description: string) {
     operatingSystem: "Web",
     inLanguage: "en",
     isAccessibleForFree: true,
-    license: "https://www.gnu.org/licenses/agpl-3.0.html",
+    license: "https://opensource.org/licenses/MIT",
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     ...(o ? { publisher: { "@type": "Organization", ...(o.url ? { "@id": `${trimTrailingSlashes(o.url)}/#org`, url: o.url } : {}), name: o.name } } : {}),
     sameAs: [UI.brand.sourceUrl],
@@ -118,7 +118,7 @@ export function llmsTxt(origin: string) {
   const o = UI.brand.operator;
   return `# leaf
 
-> leaf is a small, self-hostable pastebin for code and logs${o ? `, run here by ${o.name}` : ""}. It runs on Cloudflare Workers with D1 and R2. Licensed AGPL-3.0-or-later. Source: ${UI.brand.sourceUrl}
+> leaf is a small, self-hostable pastebin for code and logs${o ? `, run here by ${o.name}` : ""}. It runs on Cloudflare Workers with D1 and R2. Licensed MIT. Source: ${UI.brand.sourceUrl}
 
 - Purpose: paste text, get a link to share. Server-side highlighting for 30 languages, line links (#L12-L20), optional "delete after the first read".
 - Anonymous pastes need a bot check and are deleted after 10 minutes, 1 hour or 12 hours at the latest; up to 256 KB. Pastes made with an API token can stay up to a year.
@@ -143,12 +143,12 @@ function operatorMark() {
 
 export const topbar = (right = "") => `<header class="top"><a class="brand" href="/" aria-label="leaf, new paste">${bloomSvg({ size: 30, id: "tb" })}<span class="word">leaf<i>.</i></span></a>${right}</header>`;
 
-/** AGPL section 13: people using leaf over the network are offered its source. */
+/** the footer source link: people using leaf over the network are offered its source. */
 export const footer = (lang: "en" | "de" = "en") => {
   const de = lang === "de";
   const legal = UI.legal ? (de ? ` · <a href="/datenschutz">Datenschutz</a> · <a href="/impressum">Impressum</a>` : ` · <a href="/privacy">Privacy</a> · <a href="/imprint">Imprint</a>`) : "";
   const o = UI.brand.operator;
-  return `<footer class="foot"><p>${de ? "leaf ist Open Source unter AGPL-3.0-or-later." : "leaf is open source under AGPL-3.0-or-later."} <a href="${esc(UI.brand.sourceUrl)}">${de ? "Zum Code" : "Read the code"}</a>${legal}</p>${o ? `<p>${operatorMark()}${o.place ? ` · ${esc(o.place)}` : ""}</p>` : ""}</footer>`;
+  return `<footer class="foot"><p>${de ? "leaf ist Open Source unter MIT." : "leaf is open source under MIT."} <a href="${esc(UI.brand.sourceUrl)}">${de ? "Zum Code" : "Read the code"}</a>${legal}</p>${o ? `<p>${operatorMark()}${o.place ? ` · ${esc(o.place)}` : ""}</p>` : ""}</footer>`;
 };
 
 const page = (title: string, body: string, o: Parameters<typeof head>[1] & { foot?: "en" | "de"; analytics?: boolean } = {}) =>
