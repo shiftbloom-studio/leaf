@@ -96,14 +96,13 @@ export function fmtSize(n: number) {
   return `${i ? n.toFixed(1) : n} ${u[i]}`;
 }
 
-/** Search engines may find the front page; AI training crawlers are turned away entirely. */
-const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "Amazonbot", "meta-externalagent", "cohere-ai", "MistralAI-Training", "Diffbot"];
+/** Every crawler, AI training included, may read the front page; pastes stay out. */
 export const robotsTxt = (origin: string) =>
   [
-    "# Pastes are private links and are not meant to be indexed. Search engines and AI answer engines may read",
-    "# the start page; training AI models on this site is not allowed.",
+    "# Pastes are private links and are not meant to be indexed. Search engines, AI answer engines and",
+    "# AI training crawlers may read the start page.",
     "User-agent: *",
-    "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
     "Allow: /$",
     "Allow: /llms.txt",
     "Allow: /og.png",
@@ -112,9 +111,6 @@ export const robotsTxt = (origin: string) =>
     "Allow: /imprint",
     "Allow: /datenschutz",
     "Allow: /impressum",
-    "Disallow: /",
-    "",
-    ...AI_TRAINING_BOTS.map((b) => `User-agent: ${b}`),
     "Disallow: /",
     "",
     `Sitemap: ${origin}/sitemap.xml`,
