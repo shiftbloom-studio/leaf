@@ -115,6 +115,8 @@ npm run dev
 npm run check
 ```
 
+`npm run check` builds the editor's language detector (`build:client`), runs `tsc`, the Vitest suite and the esbuild Worker bundle. CI additionally runs `wrangler deploy --dry-run` on the bundle.
+
 ## API tokens
 
 The `API_TOKEN` secret is the master token. It can keep pastes forever (`never`), list its own pastes and delete any paste.
