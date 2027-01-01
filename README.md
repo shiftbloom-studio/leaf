@@ -10,7 +10,7 @@ leaf is a pastebin on one Cloudflare Worker. Paste code or a log, pick how long 
 
 - Anyone can paste without an account. Anonymous pastes are deleted after 10 minutes, 1 hour or 12 hours, never later, and can be up to 256 KB.
 - Pastes are only reachable by their link. There's no public list, no search, and the pages send `noindex`.
-- Highlighting happens on the server with highlight.js for 30 bundled languages, once, when the paste is created; views serve the stored HTML, so a paste looks right without any script running. Leave the language on "Detect automatically" and leaf guesses from the first 4 KB; the picker shows its guess while you type (the browser loads the same detector as `/assets/detect.js` on the first keystroke), and picking a language yourself turns the guessing off. The editor highlights what you type with the same code; above 32 KB it shows plain text. Lines over 1,000 characters and pastes over 256 KB are shown without colours, because highlight.js gets slow on them.
+- Highlighting happens on the server with highlight.js for 30 bundled languages, once, when the paste is created; views serve the stored HTML, so a paste looks right without any script running. Leave the language on "Detect automatically" and leaf guesses from the first 4 KB; the picker shows its guess while you type (the browser loads the same detector as `/assets/detect.js` on the first keystroke), and picking a language yourself turns the guessing off. The editor highlights what you type with the same code; above 32 KB it shows plain text. Highlighting covers pastes up to 256 KB with lines up to 1,000 characters; larger ones show as plain text, so pages stay fast.
 - Click a line number to link to that line, shift-click to link to a range (`#L12-L20`).
 - "Delete after the first read" makes a link that works once. Opening it asks first, so chat link previews can't use up the read.
 - Every paste comes with a delete link, shown once. The browser that made it also keeps it on the start page, in local storage, and nowhere else.
@@ -121,7 +121,7 @@ npm run check
 
 The `API_TOKEN` secret is the master token. It can keep pastes forever (`never`), list its own pastes and delete any paste.
 
-Named tokens start with `leaf_` and live in the `api_tokens` table, stored only as a SHA-256 hash, with a label and an optional expiry. leaf doesn't issue them itself; an admin tool writes the row and shows the token once. To make one by hand:
+Named tokens start with `leaf_` and live in the `api_tokens` table, stored only as a SHA-256 hash, with a label and an optional expiry. An admin tool writes the row and shows the token once. To make one by hand:
 
 ```sh
 TOKEN="leaf_$(node -e "console.log(require('crypto').randomBytes(24).toString('base64url').replace(/[^A-Za-z0-9]/g,''))")"
@@ -160,7 +160,7 @@ Expiry defaults to 12 hours without a token and 7 days with one. Language ids al
 
 ## Design
 
-The UI follows the shiftbloom studio brand book v2: white paper, ink text, Bloom Red only for actions and small accents, and code always on ink with token colours taken from the pinks of the palette. Fonts are Clash Display, General Sans and JetBrains Mono. There's no dark mode.
+The UI follows the shiftbloom studio brand book v2: white paper, ink text, Bloom Red only for actions and small accents, and code always on ink with token colours taken from the pinks of the palette. Fonts are Clash Display, General Sans and JetBrains Mono.
 
 ## Contributing
 
