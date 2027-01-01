@@ -118,7 +118,7 @@ export function llmsTxt(origin: string) {
   const o = UI.brand.operator;
   return `# leaf
 
-> leaf is a small, self-hostable pastebin for code and logs${o ? `, run here by ${o.name}` : ""}. It runs on Cloudflare Workers with D1 and R2. Licensed MIT. Source: ${UI.brand.sourceUrl}
+> leaf is a self-hostable pastebin for code and logs${o ? `, run here by ${o.name}` : ""}. It runs on Cloudflare Workers with D1 and R2. Licensed MIT. Source: ${UI.brand.sourceUrl}
 
 - Purpose: paste text, get a link to share. Server-side highlighting for 30 languages, line links (#L12-L20), optional "delete after the first read".
 - Anonymous pastes need a bot check and are deleted after 10 minutes, 1 hour or 12 hours at the latest; up to 256 KB. Pastes made with an API token can stay up to a year.
